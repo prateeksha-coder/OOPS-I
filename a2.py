@@ -13,3 +13,7 @@ ob = student()
 ob.introduction()
 ob.details()
 
+ob1 = student()
+ob1.introduction()
+ob1.details()
+

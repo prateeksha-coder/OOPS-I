@@ -1,48 +1,26 @@
-import pygame
-import sys
 
-# Initialize Pygame
-pygame.init()
+class Student:
+    school = "Sunrise School"                                  # A: class variable
 
-# Screen settings
-screen = pygame.display.set_mode((800, 600))
-pygame.display.set_caption('Simple Robot Simulation')
+    def introduction(self):
+        """A method: a function inside the class. self is the object it is called on."""
+        # Step 1: First method
+        return "Hi, I am a student at " + self.school
 
-# Colors
-WHITE = (255, 255, 255)
-RED = (255, 0, 0)
+    def details(self):
+        # Step 2: Method that reads the object's own data
+        return f"My name is {self.name} and I study in grade {self.grade}."
 
-# Robot settings
-robot_pos = [400, 300]
-robot_size = 50
-robot_speed = 5
 
-# Main loop
-running = True
-while running:
-    for event in pygame.event.get():
-        if event.type == pygame.QUIT:
-            pygame.quit()
-            sys.exit()
+anna = Student()                                               # B: one object
+anna.name = input("Student name? ")                                             # C: data stored on
+anna.grade = int(input("Grade? "))                                                #    this object only
+print(anna.introduction())
+print(anna.details())
+print(Student.details(anna))   # D: the same call written out; self is anna
 
-    keys = pygame.key.get_pressed()
-    if keys[pygame.K_LEFT]:
-        robot_pos[0] -= robot_speed
-    if keys[pygame.K_RIGHT]:
-        robot_pos[0] += robot_speed
-    if keys[pygame.K_UP]:
-        robot_pos[1] -= robot_speed
-    if keys[pygame.K_DOWN]:
-        robot_pos[1] += robot_speed
-
-    # Clear screen
-    screen.fill(WHITE)
-
-    # Draw robot (a simple rectangle)
-    pygame.draw.rect(screen, RED, (*robot_pos, robot_size, robot_size))
-
-    # Update display
-    pygame.display.flip()
-
-    # Cap the frame rate
-    pygame.time.Clock().tick(30)
+# Step 3: Same methods, another object
+ryan = Student()
+ryan.name = "Ryan"
+ryan.grade = 9
+print(ryan.details())
